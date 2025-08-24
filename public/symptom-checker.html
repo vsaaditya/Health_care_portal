@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Symptom Checker Chatbot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        font-family: "Roboto", sans-serif;
+        background-color: #f8f9fa;
+        color: #333;
+      }
+
+      /* --- Header and Navigation (No changes) --- */
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        background-color: #ffffff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+      .top-bar h2 {
+        margin: 0;
+        font-size: 24px;
+        color: #0056b3;
+        font-weight: 700;
+      }
+      .emergency-btn {
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        font-size: 16px;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+      }
+      .emergency-btn:hover {
+        background-color: #c82333;
+        transform: scale(1.05);
+      }
+      .navbar {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        padding: 14px;
+        background-color: #0056b3;
+      }
+      .navbar a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        padding-bottom: 5px;
+        border-bottom: 2px solid transparent;
+        transition: border-bottom 0.3s ease;
+      }
+      .navbar a:hover {
+        border-bottom: 2px solid #ffffff;
+      }
+
+      /* --- Main Content Container --- */
+      .content-container {
+        padding: 40px;
+        max-width: 700px;
+        margin: 50px auto;
+      }
+
+      /* --- Chatbot Styles --- */
+      #chat-container {
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        overflow: hidden; /* To keep the border radius on child elements */
+        display: flex;
+        flex-direction: column;
+        height: 60vh; /* Adjust height as needed */
+        max-height: 500px;
+      }
+      #chat-window {
+        flex-grow: 1;
+        padding: 20px;
+        overflow-y: auto; /* Enables scrolling */
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      .chat-message {
+        padding: 10px 15px;
+        border-radius: 18px;
+        max-width: 80%;
+        line-height: 1.5;
+      }
+      .user-message {
+        background-color: #007bff;
+        color: white;
+        align-self: flex-end; /* Aligns user messages to the right */
+        border-bottom-right-radius: 4px;
+      }
+      .ai-message {
+        background-color: #e9ecef;
+        color: #333;
+        align-self: flex-start; /* Aligns AI messages to the left */
+        border-bottom-left-radius: 4px;
+      }
+      #chat-form {
+        display: flex;
+        border-top: 1px solid #dee2e6;
+        padding: 10px;
+      }
+      #chat-input {
+        flex-grow: 1;
+        border: none;
+        padding: 12px;
+        font-size: 16px;
+        outline: none; /* Removes the focus border */
+      }
+      #chat-form button {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 0 20px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+      #chat-form button:hover {
+        background-color: #0056b3;
+      }
+      #loading-indicator {
+        text-align: center;
+        padding: 10px;
+        font-style: italic;
+        color: #888;
+        display: none; /* Hidden by default */
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="top-bar">
+        <h2>AI Symptom Checker</h2>
+        <a href="emergency.html" style="text-decoration: none">
+          <button class="emergency-btn">🚑 Emergency</button>
+        </a>
+      </div>
+      <nav class="navbar">
+        <a href="dashboard.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="content-container">
+      <div id="chat-container">
+        <div id="chat-window">
+          <div class="chat-message ai-message">
+            Hello! I am an AI assistant. Please describe your symptoms.
+            <br /><br />
+            <small
+              ><b>Disclaimer:</b> I am not a doctor. This tool is for
+              informational purposes only. Please consult a professional for
+              medical advice.</small
+            >
+          </div>
+        </div>
+        <div id="loading-indicator">AI is thinking...</div>
+        <form id="chat-form">
+          <input
+            type="text"
+            id="chat-input"
+            placeholder="Type your symptoms here..."
+            autocomplete="off"
+          />
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </main>
+
+    <script>
+      // --- IMPORTANT: PASTE YOUR GOOGLE AI API KEY HERE ---
+      const API_KEY = "AIzaSyCz_U0fAPubv_8f858_FR0ZMsaiQa1uXq0";
+      // ----------------------------------------------------
+
+      const chatWindow = document.getElementById("chat-window");
+      const chatForm = document.getElementById("chat-form");
+      const chatInput = document.getElementById("chat-input");
+      const loadingIndicator = document.getElementById("loading-indicator");
+
+      // Function to display a message in the chat window
+      function displayMessage(message, sender) {
+        const messageElement = document.createElement("div");
+        messageElement.classList.add("chat-message", `${sender}-message`);
+        messageElement.textContent = message;
+        chatWindow.appendChild(messageElement);
+        // Scroll to the latest message
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+      }
+
+      // Handle form submission
+      chatForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const userMessage = chatInput.value.trim();
+        if (!userMessage) return;
+
+        displayMessage(userMessage, "user");
+        chatInput.value = ""; // Clear the input field immediately
+        loadingIndicator.style.display = "block"; // Show loading indicator
+
+        try {
+          const aiResponse = await callGeminiAPI(userMessage);
+          displayMessage(aiResponse, "ai");
+        } catch (error) {
+          console.error("Error calling Gemini API:", error);
+          displayMessage(
+            "Sorry, something went wrong. Please try again.",
+            "ai"
+          );
+        } finally {
+          loadingIndicator.style.display = "none"; // Hide loading indicator
+        }
+      });
+
+      // Function to call the Google Gemini API
+      async function callGeminiAPI(prompt) {
+        // --- THIS IS THE UPDATED LINE ---
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${API_KEY}`;
+
+        const requestBody = {
+          contents: [
+            {
+              parts: [
+                {
+                  text: `You are a helpful and empathetic AI medical assistant. A user is describing their symptoms. Provide some general possible causes or next steps, but you MUST NOT give a diagnosis. You MUST strongly advise the user to consult a real doctor. User's symptoms: "${prompt}"`,
+                },
+              ],
+            },
+          ],
+        };
+
+        const response = await fetch(apiUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(requestBody),
+        });
+
+        if (!response.ok) {
+          // This will now catch the 404 error and log it to the console
+          throw new Error(`API request failed with status ${response.status}`);
+        }
+
+        const data = await response.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) {
+          throw new Error("Invalid response structure from API.");
+        }
+        return text;
+      }
+    </script>
+  </body>
+</html>

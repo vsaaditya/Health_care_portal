@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🩺 HealthCare Portal - Call Ambulance</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+</head>
+<body style="font-family: 'Segoe UI', sans-serif; background: #e3f2fd; color: #333; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0; padding: 0; box-sizing: border-box;">
+  <nav style="background-color: #1976d2; padding: 15px; display: flex; justify-content: space-between; align-items: center; width: 100%;">
+    <div style="display: flex; align-items: center;">
+      <i class="fas fa-user-circle" style="font-size: 40px; color: white; margin-right: 10px;"></i>
+      <span style="color: white; font-size: 24px;">🩺 HealthCare Portal</span>
+    </div>
+    <div>
+      <a id="home-link" href="dashboard.html" style="color: white; margin: 0 15px; text-decoration: none;">Home</a>
+      <a id="profile-link" href="profile.html" style="color: white; margin: 0 15px; text-decoration: none;">Profile</a>
+      <a href="#" style="color: white; margin: 0 15px; text-decoration: none;">About Us</a>
+      <a href="#" style="color: white; margin: 0 15px; text-decoration: none;">Contact</a>
+    </div>
+  </nav>
+
+  <div style="width: 100%; max-width: 500px; padding: 20px;">
+    <div style="background-color: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);">
+      <h2 style="margin-bottom: 20px; color: #d32f2f;">Request Ambulance</h2>
+      <form id="ambulance-form">
+        <label for="user-name" style="display: block; margin-bottom: 5px;">Your Name</label>
+        <input type="text" id="user-name" name="user-name" readonly style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #90caf9; border-radius: 8px; background-color: #f1faff;" />
+
+        <label for="contact-number" style="display: block; margin-bottom: 5px;">Contact Number</label>
+        <input type="text" id="contact-number" name="contact-number" placeholder="Enter 10-digit contact number" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #90caf9; border-radius: 8px; background-color: #f1faff;" />
+
+        <label for="location" style="display: block; margin-bottom: 5px;">Location</label>
+        <input type="text" id="location" name="location" placeholder="Click 'Get Current Location' or enter manually" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #90caf9; border-radius: 8px; background-color: #f1faff;" />
+        <button type="button" id="get-location-btn" style="width: auto; padding: 8px 16px; background-color: #1976d2; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; margin: 10px 0; transition: background 0.3s;">Get Current Location</button>
+
+        <label for="emergency-details" style="display: block; margin-bottom: 5px;">Emergency Details</label>
+        <textarea id="emergency-details" name="emergency-details" placeholder="Describe the emergency (optional)" rows="3" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #90caf9; border-radius: 8px; background-color: #f1faff;"></textarea>
+
+        <div style="display: flex; gap: 10px;">
+          <button type="submit" style="flex: 1; padding: 12px; background-color: #1976d2; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s;">Request Ambulance</button>
+          <a href="dashboard.html" id="cancel-ambulance-btn" style="flex: 1; padding: 12px; background-color: #d32f2f; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s; text-decoration: none; text-align: center;">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Extract name from URL and populate name field
+    const urlParams = new URLSearchParams(window.location.search);
+    const userName = urlParams.get('name') || 'User';
+    document.getElementById('user-name').value = userName;
+
+    // Update navbar links with userName
+    document.getElementById('home-link').href = `dashboard.html?name=${encodeURIComponent(userName)}`;
+    document.getElementById('profile-link').href = `profile.html?name=${encodeURIComponent(userName)}`;
+    document.getElementById('cancel-ambulance-btn').href = `dashboard.html?name=${encodeURIComponent(userName)}`;
+
+    // Get current location using Geolocation API
+    document.getElementById('get-location-btn').addEventListener('click', () => {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            const { latitude, longitude } = position.coords;
+            document.getElementById('location').value = `Lat: ${latitude}, Lon: ${longitude}`;
+          },
+          (error) => {
+            alert('Unable to fetch location. Please enter manually.');
+            document.getElementById('location').value = '';
+            document.getElementById('location').placeholder = 'Enter your location manually';
+          }
+        );
+      } else {
+        alert('Geolocation is not supported by your browser. Please enter location manually.');
+        document.getElementById('location').value = '';
+        document.getElementById('location').placeholder = 'Enter your location manually';
+      }
+    });
+
+    // Ambulance form validation
+    document.getElementById('ambulance-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const contactNumber = document.getElementById('contact-number').value.trim();
+      const location = document.getElementById('location').value.trim();
+
+      if (!contactNumber || !/^\d{10}$/.test(contactNumber)) {
+        alert('Please enter a valid 10-digit contact number.');
+        return;
+      }
+
+      if (!location) {
+        alert('Please provide a location (auto-detected or manual).');
+        return;
+      }
+
+      alert('Ambulance request submitted successfully! Awaiting confirmation.');
+      window.location.href = `dashboard.html?name=${encodeURIComponent(userName)}`;
+      // TODO: Add server-side submission logic for ambulance request
+    });
+
+    // Add hover effects for buttons
+    const buttons = document.querySelectorAll('button, #cancel-ambulance-btn');
+    buttons.forEach(button => {
+      button.addEventListener('mouseover', () => {
+        if (button.style.backgroundColor === 'rgb(25, 118, 210)') { // #1976d2
+          button.style.backgroundColor = '#0d47a1';
+        } else if (button.style.backgroundColor === 'rgb(211, 47, 47)') { // #d32f2f
+          button.style.backgroundColor = '#b71c1c';
+        }
+      });
+      button.addEventListener('mouseout', () => {
+        if (button.style.backgroundColor === 'rgb(13, 71, 161)') { // #0d47a1
+          button.style.backgroundColor = '#1976d2';
+        } else if (button.style.backgroundColor === 'rgb(183, 28, 28)') { // #b71c1c
+          button.style.backgroundColor = '#d32f2f';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

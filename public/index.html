@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health-Care by Metibiots</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background-image: url('covid-19-6882296_1920.jpg') ;
+      color: white;
+      text-align: center;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 15px 30px;
+      background: rgba(0, 0, 0, 0.4);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 10;
+    }
+
+    nav button {
+      margin-left: 15px;
+      padding: 10px 20px;
+      border: none;
+      background: #00b894;
+      color: white;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    nav button:hover {
+      background: #019874;
+    }
+
+    /* Center Section */
+    .center-content {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 0 20px;
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    .center-content h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .center-content h3 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: #00cec9;
+    }
+
+    .center-content p {
+      max-width: 700px;
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+
+    .center-content button {
+      padding: 12px 30px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 5px;
+      background: #d63031;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .center-content button:hover {
+      background: #b12021;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 1024px) {
+      .center-content h1 {
+        font-size: 2.5rem;
+      }
+      .center-content p {
+        font-size: 1rem;
+        max-width: 600px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        justify-content: center;
+      }
+      nav button {
+        margin: 5px;
+        padding: 8px 16px;
+      }
+      .center-content h1 {
+        font-size: 2rem;
+      }
+      .center-content h3 {
+        font-size: 1.2rem;
+      }
+      .center-content p {
+        font-size: 0.95rem;
+        max-width: 90%;
+      }
+      .center-content button {
+        padding: 10px 25px;
+        font-size: 0.95rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      nav {
+        flex-direction: column;
+      }
+      nav button {
+        margin: 8px 0;
+        width: 80%;
+      }
+      .center-content h1 {
+        font-size: 1.7rem;
+      }
+      .center-content h3 {
+        font-size: 1rem;
+      }
+      .center-content p {
+        font-size: 0.9rem;
+      }
+      .center-content button {
+        width: 70%;
+        padding: 10px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <button onclick="login()">Login</button>
+    <button onclick="signup()">Signup</button>
+  </nav>
+
+  <!-- Main Section -->
+  <div class="center-content">
+    <h1>Health-Care by Medibots</h1>
+    <h3>Team Medibots</h3>
+    <p>
+      Welcome to our healthcare platform!  
+      We provide tools for tracking your medication, booking doctor appointments, checking symptoms with AI, and managing your health in one place.  
+      Our goal is to make healthcare simple, smart, and accessible for everyone.
+    </p>
+    <button onclick="getStarted()">Get Started</button>
+  </div>
+
+  <script>
+    function login() {
+      //alert("Redirecting to Login Page...");
+      window.location.href = "login.html";
+    }
+
+    function signup() {
+      //alert("Redirecting to Signup Page...");
+       window.location.href = "login.html";
+    }
+
+    function getStarted() {
+      //alert("Let's Get Started!");
+       window.location.href = "login.html";
+    }
+  </script>
+
+</body>
+</html>

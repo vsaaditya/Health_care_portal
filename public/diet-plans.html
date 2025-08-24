@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🩺 HealthCare Portal - Diet Plans</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+</head>
+<body style="font-family: 'Segoe UI', sans-serif; background: #e3f2fd; color: #333; min-height: 100vh; display: flex; flex-direction: column; margin: 0; padding: 0; box-sizing: border-box;">
+  <nav style="background-color: #1976d2; padding: 15px; display: flex; justify-content: space-between; align-items: center; width: 100%;">
+    <div style="display: flex; align-items: center;">
+      <i class="fas fa-user-circle" style="font-size: 40px; color: white; margin-right: 10px;"></i>
+      <span style="color: white; font-size: 24px;">🩺 HealthCare Portal</span>
+    </div>
+    <div>
+      <a id="home-link" href="dashboard.html" style="color: white; margin: 0 15px; text-decoration: none;">Home</a>
+      <a id="profile-link" href="profile.html" style="color: white; margin: 0 15px; text-decoration: none;">Profile</a>
+      <a href="#" style="color: white; margin: 0 15px; text-decoration: none;">About Us</a>
+      <a href="#" style="color: white; margin: 0 15px; text-decoration: none;">Contact</a>
+    </div>
+  </nav>
+
+  <div style="display: flex; flex-direction: column; width: 100%; max-width: 600px; padding: 20px; margin: 0 auto; min-height: calc(100vh - 70px);">
+    <!-- Top Half: Existing Diet Plans -->
+    <div style="flex: 1; opacity: 0; animation: fadeIn 1s ease-in forwards;">
+      <div style="background-color: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); transition: transform 0.3s;">
+        <h2 style="margin: 0 0 20px; color: #d32f2f;"><i class="fas fa-utensils" style="margin-right: 10px;"></i>Diet Plans</h2>
+        <form id="diet-form">
+          <label for="health-goal" style="display: block; margin-bottom: 5px; font-weight: bold;">Health Goal</label>
+          <select id="health-goal" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #90caf9; border-radius: 8px; background-color: #f1faff;" required>
+            <option value="">Select Goal</option>
+            <option value="Weight Loss">Weight Loss</option>
+            <option value="Muscle Gain">Muscle Gain</option>
+            <option value="General Health">General Health</option>
+          </select>
+
+          <label for="dietary-preference" style="display: block; margin-bottom: 5px; font-weight: bold;">Dietary Preference</label>
+          <select id="dietary-preference" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #90caf9; border-radius: 8px; background-color: #f1faff;" required>
+            <option value="">Select Preference</option>
+            <option value="Vegetarian">Vegetarian</option>
+            <option value="Vegan">Vegan</option>
+            <option value="Non-Vegetarian">Non-Vegetarian</option>
+          </select>
+
+          <label for="meals-per-day" style="display: block; margin-bottom: 5px; font-weight: bold;">Meals Per Day</label>
+          <input type="number" id="meals-per-day" min="1" max="5" placeholder="e.g., 3" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #90caf9; border-radius: 8px; background-color: #f1faff;" required />
+
+          <button type="submit" style="width: 100%; padding: 12px; background-color: #1976d2; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s; animation: pulse 1.5s infinite;"><i class="fas fa-plus" style="margin-right: 5px;"></i>Add Diet Plan</button>
+        </form>
+
+        <h3 style="margin: 20px 0 10px; color: #1976d2;">Your Diet Plans</h3>
+        <table id="diet-table" style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+          <thead>
+            <tr style="background-color: #1976d2; color: white;">
+              <th style="padding: 12px; text-align: left; border-bottom: 2px solid #90caf9;">Health Goal</th>
+              <th style="padding: 12px; text-align: left; border-bottom: 2px solid #90caf9;">Preference</th>
+              <th style="padding: 12px; text-align: left; border-bottom: 2px solid #90caf9;">Meals/Day</th>
+              <th style="padding: 12px; text-align: left; border-bottom: 2px solid #90caf9;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="diet-table-body">
+            <!-- Populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Bottom Half: AI-Powered Balanced Diet Planner -->
+    <div style="flex: 1; margin-top: 20px; opacity: 0; animation: fadeIn 1s ease-in forwards;">
+      <div style="background-color: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); transition: transform 0.3s;">
+        <h2 style="margin: 0 0 20px; color: #d32f2f;"><i class="fas fa-leaf" style="margin-right: 10px;"></i>AI Balanced Diet Planner</h2>
+        <form id="ai-diet-form">
+          <label for="gender" style="display: block; margin-bottom: 5px; font-weight: bold;">Gender</label>
+          <select id="gender" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #90caf9; border-radius: 8px; background-color: #f1faff;" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+
+          <label for="age" style="display: block; margin-bottom: 5px; font-weight: bold;">Age</label>
+          <input type="number" id="age" min="18" max="100" placeholder="e.g., 30" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #90caf9; border-radius: 8px; background-color: #f1faff;" required />
+
+          <label for="weight" style="display: block; margin-bottom: 5px; font-weight: bold;">Weight (kg)</label>
+          <input type="number" id="weight" min="30" max="150" step="0.1" placeholder="e.g., 70" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #90caf9; border-radius: 8px; background-color: #f1faff;" required />
+
+          <label for="height" style="display: block; margin-bottom: 5px; font-weight: bold;">Height (cm)</label>
+          <input type="number" id="height" min="100" max="250" step="0.1" placeholder="e.g., 170" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #90caf9; border-radius: 8px; background-color: #f1faff;" required />
+
+          <label for="activity-level" style="display: block; margin-bottom: 5px; font-weight: bold;">Activity Level</label>
+          <select id="activity-level" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #90caf9; border-radius: 8px; background-color: #f1faff;" required>
+            <option value="">Select Activity Level</option>
+            <option value="Sedentary">Sedentary</option>
+            <option value="Moderate">Moderate</option>
+            <option value="Active">Active</option>
+          </select>
+
+          <label for="restrictions" style="display: block; margin-bottom: 5px; font-weight: bold;">Dietary Restrictions</label>
+          <select id="restrictions" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #90caf9; border-radius: 8px; background-color: #f1faff;" required>
+            <option value="">Select Restrictions</option>
+            <option value="None">None</option>
+            <option value="Gluten-Free">Gluten-Free</option>
+            <option value="Dairy-Free">Dairy-Free</option>
+            <option value="Vegetarian">Vegetarian</option>
+          </select>
+
+          <button type="submit" style="width: 100%; padding: 12px; background-color: #1976d2; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s; animation: pulse 1.5s infinite;"><i class="fas fa-plus" style="margin-right: 5px;"></i>Generate Diet Plan</button>
+        </form>
+
+        <h3 style="margin: 20px 0 10px; color: #1976d2;">Your AI-Generated Diet Plan</h3>
+        <div id="ai-diet-plan" style="border: 1px solid #90caf9; padding: 15px; border-radius: 8px; background-color: #f1faff; min-height: 100px;">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal for Diet Plans -->
+  <div id="confirmation-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); justify-content: center; align-items: center; z-index: 1000; opacity: 0; transition: opacity 0.3s;">
+    <div style="background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); width: 100%; max-width: 500px;">
+      <h2 style="margin-bottom: 20px; color: #d32f2f;"><i class="fas fa-check-circle" style="margin-right: 10px;"></i>Confirm Diet Plan</h2>
+      <p><strong>Health Goal:</strong> <span id="modal-health-goal"></span></p>
+      <p><strong>Dietary Preference:</strong> <span id="modal-dietary-preference"></span></p>
+      <p><strong>Meals Per Day:</strong> <span id="modal-meals-per-day"></span></p>
+      <div style="display: flex; gap: 10px; margin-top: 20px;">
+        <button id="modal-confirm-btn" style="flex: 1; padding: 12px; background-color: #1976d2; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s;">Confirm</button>
+        <button id="modal-cancel-btn" style="flex: 1; padding: 12px; background-color: #d32f2f; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal for AI Diet Plan -->
+  <div id="ai-confirmation-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); justify-content: center; align-items: center; z-index: 1000; opacity: 0; transition: opacity 0.3s;">
+    <div style="background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); width: 100%; max-width: 500px;">
+      <h2 style="margin-bottom: 20px; color: #d32f2f;"><i class="fas fa-check-circle" style="margin-right: 10px;"></i>Confirm AI Diet Plan</h2>
+      <p><strong>Gender:</strong> <span id="ai-modal-gender"></span></p>
+      <p><strong>Age:</strong> <span id="ai-modal-age"></span></p>
+      <p><strong>Weight:</strong> <span id="ai-modal-weight"></span> kg</p>
+      <p><strong>Height:</strong> <span id="ai-modal-height"></span> cm</p>
+      <p><strong>Activity Level:</strong> <span id="ai-modal-activity-level"></span></p>
+      <p><strong>Dietary Restrictions:</strong> <span id="ai-modal-restrictions"></span></p>
+      <div style="display: flex; gap: 10px; margin-top: 20px;">
+        <button id="ai-modal-confirm-btn" style="flex: 1; padding: 12px; background-color: #1976d2; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s;">Confirm</button>
+        <button id="ai-modal-cancel-btn" style="flex: 1; padding: 12px; background-color: #d32f2f; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    div:hover {
+      transform: scale(1.02);
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const userName = urlParams.get('name') || 'User';
+    document.getElementById('home-link').href = `dashboard.html?name=${encodeURIComponent(userName)}`;
+    document.getElementById('profile-link').href = `profile.html?name=${encodeURIComponent(userName)}`;
+
+    let dietPlans = [];
+
+    function populateDietTable() {
+      const tableBody = document.getElementById('diet-table-body');
+      tableBody.innerHTML = '';
+      dietPlans.forEach((plan, index) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td style="padding: 12px; border-bottom: 1px solid #90caf9;">${plan.goal}</td>
+          <td style="padding: 12px; border-bottom: 1px solid #90caf9;">${plan.preference}</td>
+          <td style="padding: 12px; border-bottom: 1px solid #90caf9;">${plan.meals}</td>
+          <td style="padding: 12px; border-bottom: 1px solid #90caf9;">
+            <button class="remove-btn" style="padding: 8px 16px; background-color: #d32f2f; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s;" data-index="${index}">Remove</button>
+          </td>
+        `;
+        tableBody.appendChild(row);
+      });
+
+      document.querySelectorAll('.remove-btn').forEach(button => {
+        button.addEventListener('click', () => {
+          const index = parseInt(button.getAttribute('data-index'));
+          dietPlans.splice(index, 1);
+          populateDietTable();
+        });
+      });
+    }
+
+    document.getElementById('diet-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const goal = document.getElementById('health-goal').value;
+      const preference = document.getElementById('dietary-preference').value;
+      const meals = document.getElementById('meals-per-day').value;
+
+      if (!goal || !preference || !meals) {
+        alert('Please fill all required fields.');
+        return;
+      }
+
+      const modal = document.getElementById('confirmation-modal');
+      document.getElementById('modal-health-goal').textContent = goal;
+      document.getElementById('modal-dietary-preference').textContent = preference;
+      document.getElementById('modal-meals-per-day').textContent = meals;
+      modal.style.display = 'flex';
+      modal.style.opacity = '1';
+      modal.dataset.plan = JSON.stringify({ goal, preference, meals });
+    });
+
+    document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+      const modal = document.getElementById('confirmation-modal');
+      const plan = JSON.parse(modal.dataset.plan);
+      dietPlans.push(plan);
+      populateDietTable();
+      modal.style.display = 'none';
+      modal.style.opacity = '0';
+      document.getElementById('diet-form').reset();
+      alert(`Diet plan for ${plan.goal} added!`);
+    });
+
+    document.getElementById('modal-cancel-btn').addEventListener('click', () => {
+      const modal = document.getElementById('confirmation-modal');
+      modal.style.display = 'none';
+      modal.style.opacity = '0';
+      document.getElementById('diet-form').reset();
+    });
+
+    // AI Diet Planner
+    const mealPlans = {
+      None: [
+        `
+          <strong>Breakfast:</strong> Whole-grain toast with avocado and poached eggs (350 kcal)<br>
+          <strong>Lunch:</strong> Grilled chicken salad with mixed greens, olive oil dressing (550 kcal)<br>
+          <strong>Dinner:</strong> Baked salmon with quinoa and steamed broccoli (600 kcal)<br>
+          <strong>Snack:</strong> Greek yogurt with honey and nuts (200 kcal)
+        `,
+        `
+          <strong>Breakfast:</strong> Scrambled eggs with spinach and whole-grain muffin (320 kcal)<br>
+          <strong>Lunch:</strong> Turkey wrap with whole-wheat tortilla, veggies (500 kcal)<br>
+          <strong>Dinner:</strong> Grilled steak with roasted sweet potato and asparagus (650 kcal)<br>
+          <strong>Snack:</strong> Apple slices with peanut butter (180 kcal)
+        `,
+        `
+          <strong>Breakfast:</strong> Greek yogurt parfait with granola and berries (300 kcal)<br>
+          <strong>Lunch:</strong> Tuna salad with mixed greens, avocado (520 kcal)<br>
+          <strong>Dinner:</strong> Chicken stir-fry with brown rice and bell peppers (580 kcal)<br>
+          <strong>Snack:</strong> Mixed nuts and dried fruit (200 kcal)
+        `
+      ],
+      'Gluten-Free': [
+        `
+          <strong>Breakfast:</strong> Gluten-free toast with avocado and eggs (350 kcal)<br>
+          <strong>Lunch:</strong> Grilled chicken salad with quinoa and vinaigrette (550 kcal)<br>
+          <strong>Dinner:</strong> Baked salmon with sweet potato and asparagus (600 kcal)<br>
+          <strong>Snack:</strong> Rice cakes with peanut butter (150 kcal)
+        `,
+        `
+          <strong>Breakfast:</strong> Smoothie with banana, spinach, almond milk (300 kcal)<br>
+          <strong>Lunch:</strong> Quinoa bowl with grilled shrimp, veggies (520 kcal)<br>
+          <strong>Dinner:</strong> Grilled pork with gluten-free rice and zucchini (580 kcal)<br>
+          <strong>Snack:</strong> Fresh fruit salad (150 kcal)
+        `,
+        `
+          <strong>Breakfast:</strong> Gluten-free oatmeal with berries, chia seeds (320 kcal)<br>
+          <strong>Lunch:</strong> Turkey and avocado bowl with brown rice (500 kcal)<br>
+          <strong>Dinner:</strong> Baked cod with gluten-free couscous and greens (550 kcal)<br>
+          <strong>Snack:</strong> Gluten-free crackers with hummus (180 kcal)
+        `
+      ],
+      'Dairy-Free': [
+        `
+          <strong>Breakfast:</strong> Smoothie with banana, spinach, almond milk (300 kcal)<br>
+          <strong>Lunch:</strong> Grilled chicken with wild rice and roasted vegetables (600 kcal)<br>
+          <strong>Dinner:</strong> Beef stir-fry with bell peppers and rice noodles (550 kcal)<br>
+          <strong>Snack:</strong> Fresh fruit salad (150 kcal)
+        `,
+        `
+          <strong>Breakfast:</strong> Oatmeal with almond milk, nuts, and berries (320 kcal)<br>
+          <strong>Lunch:</strong> Salmon salad with avocado, olive oil dressing (550 kcal)<br>
+          <strong>Dinner:</strong> Chicken curry with coconut milk and brown rice (600 kcal)<br>
+          <strong>Snack:</strong> Almonds and dried apricots (180 kcal)
+        `,
+        `
+          <strong>Breakfast:</strong> Chia pudding with coconut milk, mango (300 kcal)<br>
+          <strong>Lunch:</strong> Turkey stir-fry with veggies, quinoa (520 kcal)<br>
+          <strong>Dinner:</strong> Grilled shrimp with sweet potato mash (580 kcal)<br>
+          <strong>Snack:</strong> Banana with almond butter (200 kcal)
+        `
+      ],
+      Vegetarian: [
+        `
+          <strong>Breakfast:</strong> Oatmeal with berries, almonds, and soy milk (300 kcal)<br>
+          <strong>Lunch:</strong> Lentil curry with brown rice and steamed vegetables (600 kcal)<br>
+          <strong>Dinner:</strong> Tofu stir-fry with quinoa and broccoli (500 kcal)<br>
+          <strong>Snack:</strong> Greek yogurt with chia seeds (200 kcal)
+        `,
+        `
+          <strong>Breakfast:</strong> Smoothie with spinach, banana, soy milk (280 kcal)<br>
+          <strong>Lunch:</strong> Chickpea salad with avocado, cucumber (550 kcal)<br>
+          <strong>Dinner:</strong> Grilled eggplant with couscous and tomato sauce (520 kcal)<br>
+          <strong>Snack:</strong> Hummus with carrot sticks (180 kcal)
+        `,
+        `
+          <strong>Breakfast:</strong> Whole-grain toast with avocado and tomato (300 kcal)<br>
+          <strong>Lunch:</strong> Black bean burrito with brown rice, salsa (580 kcal)<br>
+          <strong>Dinner:</strong> Paneer tikka with quinoa and spinach (550 kcal)<br>
+          <strong>Snack:</strong> Mixed nuts and dried fruit (200 kcal)
+        `
+      ]
+    };
+
+    function generateDietPlan(gender, age, weight, height, activityLevel, restrictions) {
+      // Harris-Benedict BMR
+      let bmr;
+      if (gender === 'Male') {
+        bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+      } else {
+        bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+      }
+
+      // Adjust for activity level
+      let calories;
+      if (activityLevel === 'Sedentary') calories = bmr * 1.2;
+      else if (activityLevel === 'Moderate') calories = bmr * 1.55;
+      else calories = bmr * 1.725;
+
+      // Macronutrient split: 50% carbs, 30% protein, 20% fat
+      const carbs = (calories * 0.5) / 4; // g
+      const protein = (calories * 0.3) / 4; // g
+      const fat = (calories * 0.2) / 9; // g
+
+      // Randomly select a meal plan
+      const plans = mealPlans[restrictions];
+      const randomPlan = plans[Math.floor(Math.random() * plans.length)];
+
+      return `
+        <strong>Total Daily Calories:</strong> ${Math.round(calories)} kcal<br>
+        <strong>Macronutrients:</strong> Carbs: ${Math.round(carbs)}g, Protein: ${Math.round(protein)}g, Fat: ${Math.round(fat)}g<br>
+        <strong>Meal Plan:</strong><br>${randomPlan}
+      `;
+    }
+
+    document.getElementById('ai-diet-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const gender = document.getElementById('gender').value;
+      const age = document.getElementById('age').value;
+      const weight = document.getElementById('weight').value;
+      const height = document.getElementById('height').value;
+      const activityLevel = document.getElementById('activity-level').value;
+      const restrictions = document.getElementById('restrictions').value;
+
+      if (!gender || !age || !weight || !height || !activityLevel || !restrictions) {
+        alert('Please fill all required fields.');
+        return;
+      }
+
+      const modal = document.getElementById('ai-confirmation-modal');
+      document.getElementById('ai-modal-gender').textContent = gender;
+      document.getElementById('ai-modal-age').textContent = age;
+      document.getElementById('ai-modal-weight').textContent = weight;
+      document.getElementById('ai-modal-height').textContent = height;
+      document.getElementById('ai-modal-activity-level').textContent = activityLevel;
+      document.getElementById('ai-modal-restrictions').textContent = restrictions;
+      modal.style.display = 'flex';
+      modal.style.opacity = '1';
+      modal.dataset.aiPlan = JSON.stringify({ gender, age, weight, height, activityLevel, restrictions });
+    });
+
+    document.getElementById('ai-modal-confirm-btn').addEventListener('click', () => {
+      const modal = document.getElementById('ai-confirmation-modal');
+      const plan = JSON.parse(modal.dataset.aiPlan);
+      const dietPlan = generateDietPlan(plan.gender, plan.age, plan.weight, plan.height, plan.activityLevel, plan.restrictions);
+      document.getElementById('ai-diet-plan').innerHTML = dietPlan;
+      modal.style.display = 'none';
+      modal.style.opacity = '0';
+      document.getElementById('ai-diet-form').reset();
+      alert('AI-generated diet plan created!');
+    });
+
+    document.getElementById('ai-modal-cancel-btn').addEventListener('click', () => {
+      const modal = document.getElementById('ai-confirmation-modal');
+      modal.style.display = 'none';
+      modal.style.opacity = '0';
+      document.getElementById('ai-diet-form').reset();
+    });
+
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.type === 'submit' || e.target.id === 'modal-confirm-btn' || e.target.id === 'ai-modal-confirm-btn') {
+        e.target.style.backgroundColor = '#0d47a1';
+      } else if (e.target.classList.contains('remove-btn') || e.target.id === 'modal-cancel-btn' || e.target.id === 'ai-modal-cancel-btn') {
+        e.target.style.backgroundColor = '#b71c1c';
+      }
+    });
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.type === 'submit' || e.target.id === 'modal-confirm-btn' || e.target.id === 'ai-modal-confirm-btn') {
+        e.target.style.backgroundColor = '#1976d2';
+      } else if (e.target.classList.contains('remove-btn') || e.target.id === 'modal-cancel-btn' || e.target.id === 'ai-modal-cancel-btn') {
+        e.target.style.backgroundColor = '#d32f2f';
+      }
+    });
+
+    populateDietTable();
+  </script>
+</body>
+</html> 

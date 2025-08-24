@@ -1,0 +1,179 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🩺 HealthCare Portal - Emergency Alert</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+</head>
+<body style="font-family: 'Segoe UI', sans-serif; background: #e3f2fd; color: #333; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0; padding: 0; box-sizing: border-box;">
+  <nav style="background-color: #1976d2; padding: 15px; display: flex; justify-content: space-between; align-items: center; width: 100%;">
+    <div style="display: flex; align-items: center;">
+      <i class="fas fa-user-circle" style="font-size: 40px; color: white; margin-right: 10px;"></i>
+      <span style="color: white; font-size: 24px;">🩺 HealthCare Portal</span>
+    </div>
+    <div>
+      <a id="home-link" href="dashboard.html" style="color: white; margin: 0 15px; text-decoration: none;">Home</a>
+      <a id="profile-link" href="profile.html" style="color: white; margin: 0 15px; text-decoration: none;">Profile</a>
+      <a href="#" style="color: white; margin: 0 15px; text-decoration: none;">About Us</a>
+      <a href="#" style="color: white; margin: 0 15px; text-decoration: none;">Contact</a>
+    </div>
+  </nav>
+
+  <div style="width: 100%; max-width: 600px; padding: 20px; opacity: 0; animation: fadeIn 1s ease-in forwards;">
+    <div style="background-color: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); transition: transform 0.3s;">
+      <h2 style="margin: 0 0 20px; color: #d32f2f;"><i class="fas fa-exclamation-triangle" style="margin-right: 10px;"></i>Emergency Alert</h2>
+      <form id="emergency-form">
+        <label for="emergency-type" style="display: block; margin-bottom: 5px; font-weight: bold;">Emergency Type</label>
+        <select id="emergency-type" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #90caf9; border-radius: 8px; background-color: #f1faff;" required>
+          <option value="">Select Type</option>
+          <option value="Medical">Medical</option>
+          <option value="Accident">Accident</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label for="location" style="display: block; margin-bottom: 5px; font-weight: bold;">Location</label>
+        <input type="text" id="location" placeholder="e.g., 123 Main St, Delhi" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #90caf9; border-radius: 8px; background-color: #f1faff;" required />
+
+        <label for="contact-number" style="display: block; margin-bottom: 5px; font-weight: bold;"><i class="fas fa-phone" style="margin-right: 5px;"></i>Contact Number</label>
+        <input type="tel" id="contact-number" placeholder="e.g., +91 9876543210" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #90caf9; border-radius: 8px; background-color: #f1faff;" pattern="[0-9]{10}" required />
+
+        <button type="submit" style="width: 100%; padding: 12px; background-color: #1976d2; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s; animation: pulse 1.5s infinite;"><i class="fas fa-exclamation-circle" style="margin-right: 5px;"></i>Send Alert</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="confirmation-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); justify-content: center; align-items: center; z-index: 1000; opacity: 0; transition: opacity 0.3s;">
+    <div style="background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); width: 100%; max-width: 500px;">
+      <h2 style="margin-bottom: 20px; color: #d32f2f;"><i class="fas fa-check-circle" style="margin-right: 10px;"></i>Confirm Emergency Alert</h2>
+      <p><strong>Emergency Type:</strong> <span id="modal-emergency-type"></span></p>
+      <p><strong>Location:</strong> <span id="modal-location"></span></p>
+      <p><strong>Contact Number:</strong> <span id="modal-contact-number"></span></p>
+      <div style="display: flex; gap: 10px; margin-top: 20px;">
+        <button id="modal-confirm-btn" style="flex: 1; padding: 12px; background-color: #1976d2; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s;">Confirm</button>
+        <button id="modal-cancel-btn" style="flex: 1; padding: 12px; background-color: #d32f2f; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    div:hover {
+      transform: scale(1.02);
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const userName = urlParams.get('name') || 'User';
+    document.getElementById('home-link').href = `dashboard.html?name=${encodeURIComponent(userName)}`;
+    document.getElementById('profile-link').href = `profile.html?name=${encodeURIComponent(userName)}`;
+
+    document.getElementById('emergency-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const type = document.getElementById('emergency-type').value;
+      const location = document.getElementById('location').value.trim();
+      const contact = document.getElementById('contact-number').value.trim();
+
+      if (!type || !location || !contact) {
+        alert('Please fill all required fields.');
+        return;
+      }
+
+      if (!/^[0-9]{10}$/.test(contact)) {
+        alert('Please enter a valid 10-digit contact number.');
+        return;
+      }
+
+      const modal = document.getElementById('confirmation-modal');
+      document.getElementById('modal-emergency-type').textContent = type;
+      document.getElementById('modal-location').textContent = location;
+      document.getElementById('modal-contact-number').textContent = contact;
+      modal.style.display = 'flex';
+      modal.style.opacity = '1';
+      modal.dataset.emergency = JSON.stringify({ type, location, contact });
+    });
+
+    document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+      const modal = document.getElementById('confirmation-modal');
+      const emergency = JSON.parse(modal.dataset.emergency);
+      modal.style.display = 'none';
+      modal.style.opacity = '0';
+      document.getElementById('emergency-form').reset();
+      alert(`Emergency alert for ${emergency.type} sent from ${emergency.location}!`);
+    });
+
+    document.getElementById('modal-cancel-btn').addEventListener('click', () => {
+      const modal = document.getElementById('confirmation-modal');
+      modal.style.display = 'none';
+      modal.style.opacity = '0';
+      document.getElementById('emergency-form').reset();
+    });
+
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.type === 'submit' || e.target.id === 'modal-confirm-btn') {
+        e.target.style.backgroundColor = '#0d47a1';
+      } else if (e.target.id === 'modal-cancel-btn') {
+        e.target.style.backgroundColor = '#b71c1c';
+      }
+    });
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.type === 'submit' || e.target.id === 'modal-confirm-btn') {
+        e.target.style.backgroundColor = '#1976d2';
+      } else if (e.target.id === 'modal-cancel-btn') {
+        e.target.style.backgroundColor = '#d32f2f';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🩺 HealthCare Portal - Doctor Facetime</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+</head>
+<body style="font-family: 'Segoe UI', sans-serif; background: #e3f2fd; color: #333; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0; padding: 0; box-sizing: border-box;">
+  <nav style="background-color: #1976d2; padding: 15px; display: flex; justify-content: space-between; align-items: center; width: 100%;">
+    <div style="display: flex; align-items: center;">
+      <i class="fas fa-user-circle" style="font-size: 40px; color: white; margin-right: 10px;"></i>
+      <span style="color: white; font-size: 24px;">🩺 HealthCare Portal</span>
+    </div>
+    <div>
+      <a id="home-link" href="dashboard.html" style="color: white; margin: 0 15px; text-decoration: none;">Home</a>
+      <a id="profile-link" href="profile.html" style="color: white; margin: 0 15px; text-decoration: none;">Profile</a>
+      <a href="#" style="color: white; margin: 0 15px; text-decoration: none;">About Us</a>
+      <a href="#" style="color: white; margin: 0 15px; text-decoration: none;">Contact</a>
+    </div>
+  </nav>
+
+  <div style="width: 100%; max-width: 600px; padding: 20px; opacity: 0; animation: fadeIn 1s ease-in forwards;">
+    <div style="background-color: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); transition: transform 0.3s;">
+      <h2 style="margin: 0 0 20px; color: #d32f2f;"><i class="fas fa-video" style="margin-right: 10px;"></i>Doctor Facetime</h2>
+      <form id="facetime-form">
+        <label for="specialization" style="display: block; margin-bottom: 5px; font-weight: bold;">Specialization</label>
+        <select id="specialization" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #90caf9; border-radius: 8px; background-color: #f1faff;" required>
+          <option value="">Select Specialization</option>
+          <option value="General Physician">General Physician</option>
+          <option value="Cardiologist">Cardiologist</option>
+          <option value="Gynecologist">Gynecologist</option>
+        </select>
+
+        <label for="appointment-date" style="display: block; margin-bottom: 5px; font-weight: bold;"><i class="fas fa-calendar" style="margin-right: 5px;"></i>Date</label>
+        <input type="date" id="appointment-date" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #90caf9; border-radius: 8px; background-color: #f1faff;" min="2025-07-09" required />
+
+        <label for="appointment-time" style="display: block; margin-bottom: 5px; font-weight: bold;"><i class="fas fa-clock" style="margin-right: 5px;"></i>Time Slot</label>
+        <select id="appointment-time" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #90caf9; border-radius: 8px; background-color: #f1faff;" required>
+          <option value="">Select Time Slot</option>
+          <option value="10:00 AM - 10:30 AM">10:00 AM - 10:30 AM</option>
+          <option value="2:00 PM - 2:30 PM">2:00 PM - 2:30 PM</option>
+          <option value="4:00 PM - 4:30 PM">4:00 PM - 4:30 PM</option>
+        </select>
+
+        <button type="submit" style="width: 100%; padding: 12px; background-color: #1976d2; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s; animation: pulse 1.5s infinite;"><i class="fas fa-plus" style="margin-right: 5px;"></i>Schedule Facetime</button>
+      </form>
+
+      <h3 style="margin: 20px 0 10px; color: #1976d2;">Your Facetime Appointments</h3>
+      <table id="facetime-table" style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+        <thead>
+          <tr style="background-color: #1976d2; color: white;">
+            <th style="padding: 12px; text-align: left; border-bottom: 2px solid #90caf9;">Specialization</th>
+            <th style="padding: 12px; text-align: left; border-bottom: 2px solid #90caf9;">Date</th>
+            <th style="padding: 12px; text-align: left; border-bottom: 2px solid #90caf9;">Time</th>
+            <th style="padding: 12px; text-align: left; border-bottom: 2px solid #90caf9;">Action</th>
+          </tr>
+        </thead>
+        <tbody id="facetime-table-body">
+          <!-- Populated by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="confirmation-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); justify-content: center; align-items: center; z-index: 1000; opacity: 0; transition: opacity 0.3s;">
+    <div style="background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); width: 100%; max-width: 500px;">
+      <h2 style="margin-bottom: 20px; color: #d32f2f;"><i class="fas fa-check-circle" style="margin-right: 10px;"></i>Confirm Facetime Appointment</h2>
+      <p><strong>Specialization:</strong> <span id="modal-specialization"></span></p>
+      <p><strong>Date:</strong> <span id="modal-appointment-date"></span></p>
+      <p><strong>Time:</strong> <span id="modal-appointment-time"></span></p>
+      <div style="display: flex; gap: 10px; margin-top: 20px;">
+        <button id="modal-confirm-btn" style="flex: 1; padding: 12px; background-color: #1976d2; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s;">Confirm</button>
+        <button id="modal-cancel-btn" style="flex: 1; padding: 12px; background-color: #d32f2f; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    div:hover {
+      transform: scale(1.02);
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const userName = urlParams.get('name') || 'User';
+    document.getElementById('home-link').href = `dashboard.html?name=${encodeURIComponent(userName)}`;
+    document.getElementById('profile-link').href = `profile.html?name=${encodeURIComponent(userName)}`;
+
+    let appointments = [];
+
+    function populateTable() {
+      const tableBody = document.getElementById('facetime-table-body');
+      tableBody.innerHTML = '';
+      appointments.forEach((appointment, index) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td style="padding: 12px; border-bottom: 1px solid #90caf9;">${appointment.specialization}</td>
+          <td style="padding: 12px; border-bottom: 1px solid #90caf9;">${appointment.date}</td>
+          <td style="padding: 12px; border-bottom: 1px solid #90caf9;">${appointment.time}</td>
+          <td style="padding: 12px; border-bottom: 1px solid #90caf9;">
+            <button class="remove-btn" style="padding: 8px 16px; background-color: #d32f2f; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s;" data-index="${index}">Remove</button>
+          </td>
+        `;
+        tableBody.appendChild(row);
+      });
+
+      document.querySelectorAll('.remove-btn').forEach(button => {
+        button.addEventListener('click', () => {
+          const index = parseInt(button.getAttribute('data-index'));
+          appointments.splice(index, 1);
+          populateTable();
+        });
+      });
+    }
+
+    document.getElementById('facetime-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const specialization = document.getElementById('specialization').value;
+      const date = document.getElementById('appointment-date').value;
+      const time = document.getElementById('appointment-time').value;
+
+      if (!specialization || !date || !time) {
+        alert('Please fill all required fields.');
+        return;
+      }
+
+      const modal = document.getElementById('confirmation-modal');
+      document.getElementById('modal-specialization').textContent = specialization;
+      document.getElementById('modal-appointment-date').textContent = date;
+      document.getElementById('modal-appointment-time').textContent = time;
+      modal.style.display = 'flex';
+      modal.style.opacity = '1';
+      modal.dataset.appointment = JSON.stringify({ specialization, date, time });
+    });
+
+    document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+      const modal = document.getElementById('confirmation-modal');
+      const appointment = JSON.parse(modal.dataset.appointment);
+      appointments.push(appointment);
+      populateTable();
+      modal.style.display = 'none';
+      modal.style.opacity = '0';
+      document.getElementById('facetime-form').reset();
+      alert(`Facetime appointment with ${appointment.specialization} scheduled for ${appointment.date} at ${appointment.time}!`);
+    });
+
+    document.getElementById('modal-cancel-btn').addEventListener('click', () => {
+      const modal = document.getElementById('confirmation-modal');
+      modal.style.display = 'none';
+      modal.style.opacity = '0';
+      document.getElementById('facetime-form').reset();
+    });
+
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.type === 'submit' || e.target.id === 'modal-confirm-btn') {
+        e.target.style.backgroundColor = '#0d47a1';
+      } else if (e.target.classList.contains('remove-btn') || e.target.id === 'modal-cancel-btn') {
+        e.target.style.backgroundColor = '#b71c1c';
+      }
+    });
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.type === 'submit' || e.target.id === 'modal-confirm-btn') {
+        e.target.style.backgroundColor = '#1976d2';
+      } else if (e.target.classList.contains('remove-btn') || e.target.id === 'modal-cancel-btn') {
+        e.target.style.backgroundColor = '#d32f2f';
+      }
+    });
+
+    populateTable();
+  </script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HealthCare - Sign In / Sign Up</title>
+  <style>
+    body{font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; margin:0; background:#f6f9ff;}
+    .wrap{max-width: 900px; margin: 40px auto; background:#fff; border-radius:16px; padding:30px; box-shadow:0 10px 30px rgba(0,0,0,.08);}
+    h1{margin:0 0 20px; color:#1976d2}
+    .tabs{display:flex; gap:10px; margin-bottom: 20px;}
+    .tabs button{border:none; background:#e3f2fd; padding:10px 16px; border-radius:10px; cursor:pointer; font-weight:600;}
+    .tabs button.active{background:#1976d2; color:#fff;}
+    .grid{display:grid; grid-template-columns: 1fr 1fr; gap:24px;}
+    form{display:flex; flex-direction:column; gap:12px; border:1px solid #e5e7eb; padding:16px; border-radius:12px;}
+    label{font-size:14px; color:#374151}
+    input{padding:10px 12px; border:1px solid #d1d5db; border-radius:8px; font-size:16px;}
+    .btn{background:#1976d2; color:#fff; border:none; padding:12px; border-radius:10px; cursor:pointer; font-weight:700;}
+    .btn:hover{filter:brightness(0.95)}
+    .msg{margin-top:10px; font-size:14px;}
+    .hidden{display:none;}
+    .tip{font-size:12px; color:#6b7280}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🩺 HealthCare Portal</h1>
+    <div class="tabs">
+      <button id="tab-signin" class="active" type="button">Sign In</button>
+      <button id="tab-signup" type="button">Sign Up</button>
+    </div>
+    <div class="grid">
+      <form id="signin-form">
+        <h3>Sign In</h3>
+        <label>Email</label>
+        <input type="email" id="signin-email" required />
+        <label>Password</label>
+        <input type="password" id="signin-password" required minlength="6" />
+        <button class="btn" type="submit">Sign In</button>
+        <div id="signin-msg" class="msg"></div>
+      </form>
+
+      <form id="signup-form" class="hidden">
+        <h3>Create Account</h3>
+        <label>Name</label>
+        <input type="text" id="signup-name" required />
+        <label>Email</label>
+        <input type="email" id="signup-email" required />
+        <label>Password <span class="tip">(min 6 chars)</span></label>
+        <input type="password" id="signup-password" required minlength="6" />
+        <button class="btn" type="submit">Sign Up</button>
+        <div id="signup-msg" class="msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Tab switching
+    const tabSignin = document.getElementById('tab-signin');
+    const tabSignup = document.getElementById('tab-signup');
+    const signinForm = document.getElementById('signin-form');
+    const signupForm = document.getElementById('signup-form');
+    tabSignin.addEventListener('click', () => {
+      tabSignin.classList.add('active'); tabSignup.classList.remove('active');
+      signinForm.classList.remove('hidden'); signupForm.classList.add('hidden');
+    });
+    tabSignup.addEventListener('click', () => {
+      tabSignup.classList.add('active'); tabSignin.classList.remove('active');
+      signupForm.classList.remove('hidden'); signinForm.classList.add('hidden');
+    });
+
+    // Sign In handler
+    signinForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('signin-email').value.trim();
+      const password = document.getElementById('signin-password').value;
+      const msg = document.getElementById('signin-msg');
+      msg.textContent = 'Signing in...';
+      try {
+        const res = await fetch('/api/login', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          window.location.href = '/dashboard';
+        } else {
+          msg.textContent = data.error || 'Sign in failed';
+        }
+      } catch (err) {
+        msg.textContent = 'Network error';
+      }
+    });
+
+    // Sign Up handler (Step 1)
+    const signupMsg = document.getElementById('signup-msg');
+    signupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim();
+      const password = document.getElementById('signup-password').value;
+      signupMsg.textContent = 'Creating account & sending OTP...';
+      try {
+        const res = await fetch('/api/signup/start', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ name, email, password })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          // Go to OTP page with email in query
+          window.location.href = '/otp?email=' + encodeURIComponent(email);
+        } else {
+          signupMsg.textContent = data.error || 'Sign up failed';
+        }
+      } catch (err) {
+        signupMsg.textContent = 'Network error';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🩺 HealthCare Portal - Appointments</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"
+    ></script>
+    <script type="text/javascript">
+      // Replace with your Public Key from EmailJS
+      emailjs.init("YOUR_PUBLIC_KEY");
+    </script>
+  </head>
+  <body
+    style="
+      font-family: 'Segoe UI', sans-serif;
+      background: #e3f2fd;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center; /* Changed from justify-content */
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    "
+  >
+    <nav
+      style="
+        background-color: #1976d2;
+        padding: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+      "
+    >
+      <div style="display: flex; align-items: center">
+        <i
+          class="fas fa-user-circle"
+          style="font-size: 40px; color: white; margin-right: 10px"
+        ></i>
+        <span style="color: white; font-size: 24px">🩺 HealthCare Portal</span>
+      </div>
+      <div>
+        <a
+          id="home-link"
+          href="dashboard.html"
+          style="color: white; margin: 0 15px; text-decoration: none"
+          >Home</a
+        >
+        <a
+          id="my-appointments-link"
+          href="#"
+          style="color: white; margin: 0 15px; text-decoration: none"
+          >My Appointments</a
+        >
+        <a
+          id="profile-link"
+          href="profile.html"
+          style="color: white; margin: 0 15px; text-decoration: none"
+          >Profile</a
+        >
+        <a href="#" style="color: white; margin: 0 15px; text-decoration: none"
+          >About Us</a
+        >
+        <a href="#" style="color: white; margin: 0 15px; text-decoration: none"
+          >Contact</a
+        >
+      </div>
+    </nav>
+
+    <div style="width: 100%; max-width: 900px; padding: 20px">
+      <div
+        style="
+          background-color: #ffffff;
+          padding: 25px;
+          border-radius: 12px;
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+          "
+        >
+          <h2 style="margin: 0; color: #d32f2f">Book Doctor Appointment</h2>
+          <button
+            id="nearby-btn"
+            style="
+              padding: 8px 16px;
+              background-color: #1976d2;
+              color: white;
+              border: none;
+              border-radius: 8px;
+              cursor: pointer;
+              font-weight: bold;
+              transition: background 0.3s;
+            "
+          >
+            <i class="fas fa-map-marker-alt" style="margin-right: 5px"></i
+            >Nearby Doctors
+          </button>
+        </div>
+        <label
+          for="specialization"
+          style="display: block; margin-bottom: 10px; font-weight: bold"
+          >Select Specialization</label
+        >
+        <select
+          id="specialization"
+          style="
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #90caf9;
+            border-radius: 8px;
+            background-color: #f1faff;
+            font-size: 16px;
+          "
+        >
+          <option value="All">All</option>
+          <option value="General Physician">General Physician</option>
+          <option value="Gynecologist">Gynecologist</option>
+          <option value="Cardiologist">Cardiologist</option>
+          <option value="Neurologist">Neurologist</option>
+          <option value="Orthopedic">Orthopedic</option>
+          <option value="Dermatologist">Dermatologist</option>
+          <option value="Pediatrician">Pediatrician</option>
+          <option value="Gastroenterologist">Gastroenterologist</option>
+          <option value="Urologist">Urologist</option>
+          <option value="ENT">ENT</option>
+          <option value="Psychiatrist">Psychiatrist</option>
+          <option value="Ophthalmologist">Ophthalmologist</option>
+          <option value="Endocrinologist">Endocrinologist</option>
+          <option value="Pulmonologist">Pulmonologist</option>
+          <option value="Nephrologist">Nephrologist</option>
+          <option value="Oncologist">Oncologist</option>
+          <option value="Rheumatologist">Rheumatologist</option>
+          <option value="Hematologist">Hematologist</option>
+          <option value="Dentist">Dentist</option>
+          <option value="Physiotherapist">Physiotherapist</option>
+          <option value="Dietician">Dietician</option>
+          <option value="Neurosurgeon">Neurosurgeon</option>
+          <option value="Sexologist">Sexologist</option>
+          <option value="Homeopath">Homeopath</option>
+          <option value="Ayurveda">Ayurveda</option>
+        </select>
+
+        <table
+          id="doctors-table"
+          style="width: 100%; border-collapse: collapse; margin-top: 20px"
+        >
+          <thead>
+            <tr style="background-color: #1976d2; color: white">
+              <th
+                style="
+                  padding: 12px;
+                  text-align: left;
+                  border-bottom: 2px solid #90caf9;
+                "
+              >
+                Name
+              </th>
+              <th
+                style="
+                  padding: 12px;
+                  text-align: left;
+                  border-bottom: 2px solid #90caf9;
+                "
+              >
+                Qualification
+              </th>
+              <th
+                style="
+                  padding: 12px;
+                  text-align: left;
+                  border-bottom: 2px solid #90caf9;
+                "
+              >
+                Clinic
+              </th>
+              <th
+                style="
+                  padding: 12px;
+                  text-align: left;
+                  border-bottom: 2px solid #90caf9;
+                "
+              >
+                State
+              </th>
+              <th
+                style="
+                  padding: 12px;
+                  text-align: left;
+                  border-bottom: 2px solid #90caf9;
+                "
+              >
+                Fees
+              </th>
+              <th
+                style="
+                  padding: 12px;
+                  text-align: left;
+                  border-bottom: 2px solid #90caf9;
+                "
+              >
+                About
+              </th>
+              <th
+                style="
+                  padding: 12px;
+                  text-align: left;
+                  border-bottom: 2px solid #90caf9;
+                "
+              >
+                Action
+              </th>
+            </tr>
+          </thead>
+          <tbody id="doctors-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div
+      id="booking-modal"
+      style="
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+      "
+    >
+      <div
+        style="
+          background: #ffffff;
+          padding: 25px;
+          border-radius: 12px;
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+          width: 100%;
+          max-width: 500px;
+        "
+      >
+        <h2 style="margin-bottom: 20px; color: #d32f2f">Book Appointment</h2>
+        <div style="display: flex; gap: 20px; margin-bottom: 20px">
+          <img
+            id="doctor-photo"
+            src=""
+            alt="Doctor Photo"
+            style="
+              width: 100px;
+              height: 100px;
+              border-radius: 8px;
+              object-fit: cover;
+            "
+          />
+          <div>
+            <p><strong>Name:</strong> <span id="modal-doctor-name"></span></p>
+            <p>
+              <strong>Specialization:</strong>
+              <span id="modal-specialization"></span>
+            </p>
+            <p>
+              <strong>Qualification:</strong>
+              <span id="modal-qualification"></span>
+            </p>
+            <p><strong>Clinic:</strong> <span id="modal-clinic"></span></p>
+            <p><strong>State:</strong> <span id="modal-state"></span></p>
+            <p><strong>Fees:</strong> <span id="modal-fees"></span></p>
+            <p>
+              <strong>Experience:</strong> <span id="modal-experience"></span>
+            </p>
+          </div>
+        </div>
+        <form id="booking-form">
+          <label style="display: block; margin-bottom: 5px; font-weight: bold"
+            >Appointment Type</label
+          >
+          <div style="margin-bottom: 10px">
+            <input
+              type="radio"
+              name="appointment-type"
+              value="Online"
+              id="online"
+              checked
+              style="margin-right: 5px"
+            />
+            <label for="online" style="margin-right: 15px">Online</label>
+            <input
+              type="radio"
+              name="appointment-type"
+              value="Offline"
+              id="offline"
+              style="margin-right: 5px"
+            />
+            <label for="offline">Offline</label>
+          </div>
+          <label
+            for="appointment-date"
+            style="display: block; margin-bottom: 5px; font-weight: bold"
+            ><i class="fas fa-calendar" style="margin-right: 5px"></i
+            >Date</label
+          >
+          <input
+            type="date"
+            id="appointment-date"
+            style="
+              width: 100%;
+              padding: 12px;
+              margin: 10px 0;
+              border: 1px solid #90caf9;
+              border-radius: 8px;
+              background-color: #f1faff;
+            "
+            min="2025-07-09"
+            required
+          />
+          <label
+            for="appointment-time"
+            style="display: block; margin-bottom: 5px; font-weight: bold"
+            ><i class="fas fa-clock" style="margin-right: 5px"></i>Time
+            Slot</label
+          >
+          <select
+            id="appointment-time"
+            style="
+              width: 100%;
+              padding: 12px;
+              margin: 10px 0;
+              border: 1px solid #90caf9;
+              border-radius: 8px;
+              background-color: #f1faff;
+            "
+            required
+          >
+            <option value="">Select a time slot</option>
+          </select>
+          <div style="display: flex; gap: 10px; margin-top: 10px">
+            <button
+              type="button"
+              id="payment-btn"
+              style="
+                flex: 1;
+                padding: 12px;
+                background-color: #1976d2;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+                font-weight: bold;
+                transition: background 0.3s;
+              "
+            >
+              <i class="fas fa-credit-card" style="margin-right: 5px"></i
+              >Proceed to Payment
+            </button>
+            <button
+              type="button"
+              id="modal-cancel-btn"
+              style="
+                flex: 1;
+                padding: 12px;
+                background-color: #d32f2f;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+                font-weight: bold;
+                transition: background 0.3s;
+              "
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="payment-page"
+      style="
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+      "
+    >
+      <div
+        style="
+          background: #ffffff;
+          padding: 25px;
+          border-radius: 12px;
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+          width: 100%;
+          max-width: 500px;
+        "
+      >
+        <h2 style="margin-bottom: 20px; color: #d32f2f">Payment</h2>
+        <form id="payment-form">
+          <label style="display: block; margin-bottom: 10px; font-weight: bold"
+            >Payment Method</label
+          >
+          <div style="margin-bottom: 15px">
+            <input
+              type="radio"
+              name="payment-method"
+              value="Card"
+              id="card"
+              checked
+              style="margin-right: 5px"
+            />
+            <label for="card" style="margin-right: 15px"
+              >Credit/Debit Card</label
+            >
+            <input
+              type="radio"
+              name="payment-method"
+              value="UPI"
+              id="upi"
+              style="margin-right: 5px"
+            />
+            <label for="upi" style="margin-right: 15px">UPI</label>
+            <input
+              type="radio"
+              name="payment-method"
+              value="NetBanking"
+              id="netbanking"
+              style="margin-right: 5px"
+            />
+            <label for="netbanking">Net Banking</label>
+          </div>
+          <div id="card-details" style="display: block">
+            <label for="card-number" style="display: block; margin-bottom: 5px"
+              >Card Number</label
+            >
+            <input
+              type="text"
+              id="card-number"
+              placeholder="1234 5678 9012 3456"
+              style="
+                width: 100%;
+                padding: 12px;
+                margin: 10px 0;
+                border: 1px solid #90caf9;
+                border-radius: 8px;
+                background-color: #f1faff;
+              "
+            />
+            <div style="display: flex; gap: 10px">
+              <div style="flex: 1">
+                <label for="expiry" style="display: block; margin-bottom: 5px"
+                  >Expiry Date</label
+                >
+                <input
+                  type="text"
+                  id="expiry"
+                  placeholder="MM/YY"
+                  style="
+                    width: 100%;
+                    padding: 12px;
+                    margin: 10px 0;
+                    border: 1px solid #90caf9;
+                    border-radius: 8px;
+                    background-color: #f1faff;
+                  "
+                />
+              </div>
+              <div style="flex: 1">
+                <label for="cvv" style="display: block; margin-bottom: 5px"
+                  >CVV</label
+                >
+                <input
+                  type="text"
+                  id="cvv"
+                  placeholder="123"
+                  style="
+                    width: 100%;
+                    padding: 12px;
+                    margin: 10px 0;
+                    border: 1px solid #90caf9;
+                    border-radius: 8px;
+                    background-color: #f1faff;
+                  "
+                />
+              </div>
+            </div>
+          </div>
+          <div id="upi-details" style="display: none">
+            <label for="upi-id" style="display: block; margin-bottom: 5px"
+              >UPI ID</label
+            >
+            <input
+              type="text"
+              id="upi-id"
+              placeholder="example@upi"
+              style="
+                width: 100%;
+                padding: 12px;
+                margin: 10px 0;
+                border: 1px solid #90caf9;
+                border-radius: 8px;
+                background-color: #f1faff;
+              "
+            />
+          </div>
+          <div id="netbanking-details" style="display: none">
+            <label for="bank" style="display: block; margin-bottom: 5px"
+              >Select Bank</label
+            >
+            <select
+              id="bank"
+              style="
+                width: 100%;
+                padding: 12px;
+                margin: 10px 0;
+                border: 1px solid #90caf9;
+                border-radius: 8px;
+                background-color: #f1faff;
+              "
+            >
+              <option value="">Select Bank</option>
+              <option value="SBI">State Bank of India</option>
+              <option value="HDFC">HDFC Bank</option>
+              <option value="ICICI">ICICI Bank</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 10px; margin-top: 10px">
+            <button
+              type="submit"
+              style="
+                flex: 1;
+                padding: 12px;
+                background-color: #1976d2;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+                font-weight: bold;
+                transition: background 0.3s;
+              "
+            >
+              Pay Now
+            </button>
+            <button
+              type="button"
+              id="payment-cancel-btn"
+              style="
+                flex: 1;
+                padding: 12px;
+                background-color: #d32f2f;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+                font-weight: bold;
+                transition: background 0.3s;
+              "
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // --- SETUP AND NAVIGATION ---
+      const urlParams = new URLSearchParams(window.location.search);
+      const userName = urlParams.get("name") || "User";
+      const userEmail = urlParams.get("email") || "user@example.com";
+
+      // Use the email ID as the unique key for storage
+      const storageKey = "userAppointments_" + userEmail;
+
+      const userParams = `?name=${encodeURIComponent(
+        userName
+      )}&email=${encodeURIComponent(userEmail)}`;
+
+      // Update navigation links to pass user data
+      document.getElementById("home-link").href = `dashboard.html${userParams}`;
+      document.getElementById(
+        "profile-link"
+      ).href = `profile.html${userParams}`;
+      // Make the new "My Appointments" link functional
+      document.getElementById(
+        "my-appointments-link"
+      ).href = `my_appointments.html${userParams}`;
+
+      // --- DOCTOR DATA AND TIME SLOTS ---
+      const doctors = [
+        {
+          name: "Dr. Randhir Sud",
+          specialization: "Gastroenterologist",
+          qualification: "MBBS, MD, DM",
+          clinic: "Fortis Hospital, Vasant Kunj",
+          state: "Delhi",
+          fees: "₹1200",
+          about: "Expert in liver transplants and GI disorders.",
+          experience: "42 years",
+          photo: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d",
+        },
+        {
+          name: "Dr. Shilpa Ghosh",
+          specialization: "Gynecologist",
+          qualification: "MBBS, MS",
+          clinic: "Apollo Hospital, Greams Road",
+          state: "Tamil Nadu",
+          fees: "₹1000",
+          about: "Specializes in laparoscopic surgery and prenatal care.",
+          experience: "23 years",
+          photo: "https://images.unsplash.com/photo-1594824476967-48c8b964273f",
+        },
+        {
+          name: "Dr. Yugal K Mishra",
+          specialization: "Cardiologist",
+          qualification: "MBBS, MD, PhD",
+          clinic: "Manipal Hospital, Dwarka",
+          state: "Delhi",
+          fees: "₹1100",
+          about: "Renowned for cardiac surgeries.",
+          experience: "30 years",
+          photo: "https://images.unsplash.com/photo-1622253692010-333f2b7c2f7b",
+        },
+        {
+          name: "Dr. Sandeep Vaishya",
+          specialization: "Neurosurgeon",
+          qualification: "MBBS, MCh",
+          clinic: "Fortis Memorial, Gurgaon",
+          state: "Haryana",
+          fees: "₹1500",
+          about: "Expert in Gamma Knife surgery.",
+          experience: "33 years",
+          photo: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d",
+        },
+        {
+          name: "Dr. Vikram Kalra",
+          specialization: "Nephrologist",
+          qualification: "MBBS, MD, DM",
+          clinic: "Max Hospital, Saket",
+          state: "Delhi",
+          fees: "₹1000",
+          about: "Specializes in kidney transplantation.",
+          experience: "27 years",
+          photo: "https://images.unsplash.com/photo-1594824476967-48c8b964273f",
+        },
+        {
+          name: "Dr. Vivek Vij",
+          specialization: "Gastroenterologist",
+          qualification: "MBBS, MS",
+          clinic: "Fortis Hospital, Noida",
+          state: "Uttar Pradesh",
+          fees: "₹1200",
+          about: "Leads liver transplant program.",
+          experience: "24 years",
+          photo: "https://images.unsplash.com/photo-1622253692010-333f2b7c2f7b",
+        },
+        {
+          name: "Dr. Anjali Sharma",
+          specialization: "Pediatrician",
+          qualification: "MBBS, MD",
+          clinic: "Rainbow Children’s Hospital",
+          state: "Karnataka",
+          fees: "₹900",
+          about: "Expert in child health and vaccinations.",
+          experience: "15 years",
+          photo: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d",
+        },
+        {
+          name: "Dr. Rajesh Mistry",
+          specialization: "Oncologist",
+          qualification: "MBBS, MS",
+          clinic: "Kokilaben Hospital",
+          state: "Maharashtra",
+          fees: "₹2000",
+          about: "Specializes in cancer treatment.",
+          experience: "25 years",
+          photo: "https://images.unsplash.com/photo-1594824476967-48c8b964273f",
+        },
+        {
+          name: "Dr. Buddhadeb Chatterjee",
+          specialization: "Orthopedic",
+          qualification: "MBBS, MS",
+          clinic: "Apollo Gleneagles",
+          state: "West Bengal",
+          fees: "₹1000",
+          about: "Expert in joint replacements.",
+          experience: "20 years",
+          photo: "https://images.unsplash.com/photo-1622253692010-333f2b7c2f7b",
+        },
+        {
+          name: "Dr. Moumita Bagchi",
+          specialization: "Neurologist",
+          qualification: "MBBS, MD, DM",
+          clinic: "AMRI Hospital, Salt Lake",
+          state: "West Bengal",
+          fees: "₹1100",
+          about: "Treats epilepsy and stroke.",
+          experience: "18 years",
+          photo: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d",
+        },
+        {
+          name: "Dr. Ravi Chander Veligeti",
+          specialization: "Oncologist",
+          qualification: "MBBS, MS",
+          clinic: "Continental Hospitals",
+          state: "Telangana",
+          fees: "₹1200",
+          about: "Specializes in surgical oncology.",
+          experience: "22 years",
+          photo: "https://images.unsplash.com/photo-1594824476967-48c8b964273f",
+        },
+        {
+          name: "Dr. Sanjoy Basu",
+          specialization: "Gastroenterologist",
+          qualification: "MBBS, MD",
+          clinic: "Woodlands Hospital",
+          state: "West Bengal",
+          fees: "₹1000",
+          about: "Expert in digestive disorders.",
+          experience: "19 years",
+          photo: "https://images.unsplash.com/photo-1622253692010-333f2b7c2f7b",
+        },
+        {
+          name: "Dr. Rajeev Verma",
+          specialization: "Orthopedic",
+          qualification: "MBBS, MS",
+          clinic: "Manipal Hospital, Dwarka",
+          state: "Delhi",
+          fees: "₹900",
+          about: "Specializes in sports injuries.",
+          experience: "15 years",
+          photo: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d",
+        },
+        {
+          name: "Dr. Vishwanath S",
+          specialization: "Nephrologist",
+          qualification: "MBBS, MD, DM",
+          clinic: "Narayana Health, Bangalore",
+          state: "Karnataka",
+          fees: "₹1000",
+          about: "Treats chronic kidney disease.",
+          experience: "20 years",
+          photo: "https://images.unsplash.com/photo-1594824476967-48c8b964273f",
+        },
+        {
+          name: "Dr. Suchandra Mukhopadhyay",
+          specialization: "Gynecologist",
+          qualification: "MBBS, DGO",
+          clinic: "Fortis Hospital, Anandapur",
+          state: "West Bengal",
+          fees: "₹1100",
+          about: "Expert in high-risk pregnancies.",
+          experience: "18 years",
+          photo: "https://images.unsplash.com/photo-1622253692010-333f2b7c2f7b",
+        },
+        {
+          name: "Dr. Anil Kumar",
+          specialization: "Urologist",
+          qualification: "MBBS, MS, MCh",
+          clinic: "Apollo Hospital, Jubilee Hills",
+          state: "Telangana",
+          fees: "₹1000",
+          about: "Specializes in kidney stones.",
+          experience: "16 years",
+          photo: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d",
+        },
+        {
+          name: "Dr. Priya Sharma",
+          specialization: "Dermatologist",
+          qualification: "MBBS, MD",
+          clinic: "SkinCare Clinic, Bandra",
+          state: "Maharashtra",
+          fees: "₹800",
+          about: "Treats acne and skin allergies.",
+          experience: "12 years",
+          photo: "https://images.unsplash.com/photo-1594824476967-48c8b964273f",
+        },
+        {
+          name: "Dr. Sanjay Gupta",
+          specialization: "ENT",
+          qualification: "MBBS, MS",
+          clinic: "Max Super Speciality, Patparganj",
+          state: "Delhi",
+          fees: "₹900",
+          about: "Expert in sinus and throat issues.",
+          experience: "14 years",
+          photo: "https://images.unsplash.com/photo-1622253692010-333f2b7c2f7b",
+        },
+        {
+          name: "Dr. Meera Reddy",
+          specialization: "Psychiatrist",
+          qualification: "MBBS, MD",
+          clinic: "MindCare Clinic, Koramangala",
+          state: "Karnataka",
+          fees: "₹1200",
+          about: "Treats anxiety and depression.",
+          experience: "17 years",
+          photo: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d",
+        },
+        {
+          name: "Dr. Arjun Patel",
+          specialization: "Ophthalmologist",
+          qualification: "MBBS, MS",
+          clinic: "EyeCare Hospital, Chennai",
+          state: "Tamil Nadu",
+          fees: "₹1000",
+          about: "Specializes in cataract surgery.",
+          experience: "15 years",
+          photo: "https://images.unsplash.com/photo-1594824476967-48c8b964273f",
+        },
+        {
+          name: "Dr. Sarah Thompson",
+          specialization: "Cardiologist",
+          qualification: "MD, FACC",
+          clinic: "Cleveland Clinic",
+          state: "Ohio, USA",
+          fees: "₹2000",
+          about: "Expert in heart failure management.",
+          experience: "20 years",
+          photo: "https://images.unsplash.com/photo-1622253692010-333f2b7c2f7b",
+        },
+        {
+          name: "Dr. James Wilson",
+          specialization: "Neurologist",
+          qualification: "MD, FRCP",
+          clinic: "St. Thomas Hospital",
+          state: "London, UK",
+          fees: "₹2500",
+          about: "Specializes in stroke recovery.",
+          experience: "25 years",
+          photo: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d",
+        },
+      ];
+
+      const timeSlots = [
+        "10:00 AM - 12:00 PM",
+        "2:00 PM - 4:00 PM",
+        "4:00 PM - 6:00 PM",
+      ];
+
+      // --- FUNCTIONS AND EVENT LISTENERS ---
+
+      // Function to populate the doctors table
+      function populateTable(specialization, stateFilter = null) {
+        const tableBody = document.getElementById("doctors-table-body");
+        tableBody.innerHTML = "";
+
+        let filteredDoctors =
+          specialization === "All"
+            ? doctors
+            : doctors.filter((doc) => doc.specialization === specialization);
+        if (stateFilter) {
+          filteredDoctors = filteredDoctors.filter(
+            (doc) => doc.state === stateFilter
+          );
+        }
+
+        filteredDoctors.forEach((doctor) => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td style="padding: 12px; border-bottom: 1px solid #90caf9;">${
+              doctor.name
+            }</td>
+            <td style="padding: 12px; border-bottom: 1px solid #90caf9;">${
+              doctor.qualification
+            }</td>
+            <td style="padding: 12px; border-bottom: 1px solid #90caf9;">${
+              doctor.clinic
+            }</td>
+            <td style="padding: 12px; border-bottom: 1px solid #90caf9;">${
+              doctor.state
+            }</td>
+            <td style="padding: 12px; border-bottom: 1px solid #90caf9;">${
+              doctor.fees
+            }</td>
+            <td style="padding: 12px; border-bottom: 1px solid #90caf9;">${
+              doctor.about
+            }</td>
+            <td style="padding: 12px; border-bottom: 1px solid #90caf9;">
+              <button class="book-btn" style="padding: 8px 16px; background-color: #1976d2; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s;" data-doctor='${JSON.stringify(
+                doctor
+              )}'>Book</button>
+            </td>
+          `;
+          tableBody.appendChild(row);
+        });
+
+        // Add click event listeners to "Book" buttons
+        document.querySelectorAll(".book-btn").forEach((button) => {
+          button.addEventListener("click", () => {
+            const doctor = JSON.parse(button.getAttribute("data-doctor"));
+            const modal = document.getElementById("booking-modal");
+            document.getElementById("doctor-photo").src = doctor.photo;
+            document.getElementById("modal-doctor-name").textContent =
+              doctor.name;
+            document.getElementById("modal-specialization").textContent =
+              doctor.specialization;
+            document.getElementById("modal-qualification").textContent =
+              doctor.qualification;
+            document.getElementById("modal-clinic").textContent = doctor.clinic;
+            document.getElementById("modal-state").textContent = doctor.state;
+            document.getElementById("modal-fees").textContent = doctor.fees;
+            document.getElementById("modal-experience").textContent =
+              doctor.experience;
+
+            const timeSelect = document.getElementById("appointment-time");
+            timeSelect.innerHTML =
+              '<option value="">Select a time slot</option>';
+            timeSlots.forEach((slot) => {
+              const option = document.createElement("option");
+              option.value = slot;
+              option.textContent = slot;
+              timeSelect.appendChild(option);
+            });
+
+            modal.style.display = "flex";
+          });
+        });
+      }
+
+      // Initial table population on page load
+      populateTable("All");
+
+      // Filter table on specialization change
+      document
+        .getElementById("specialization")
+        .addEventListener("change", (e) => {
+          populateTable(e.target.value);
+        });
+
+      // "Nearby Doctors" button functionality
+      document.getElementById("nearby-btn").addEventListener("click", () => {
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(
+            (position) => {
+              const states = [
+                "Delhi",
+                "Maharashtra",
+                "Karnataka",
+                "Tamil Nadu",
+                "West Bengal",
+                "Telangana",
+                "Haryana",
+                "Uttar Pradesh",
+              ];
+              const randomState =
+                states[Math.floor(Math.random() * states.length)];
+              populateTable(
+                document.getElementById("specialization").value,
+                randomState
+              );
+              alert(
+                `Showing doctors near hospitals in ${randomState} (simulated location)`
+              );
+            },
+            () => {
+              alert("Unable to fetch location. Showing all doctors.");
+              populateTable(document.getElementById("specialization").value);
+            }
+          );
+        } else {
+          alert("Geolocation not supported. Showing all doctors.");
+          populateTable(document.getElementById("specialization").value);
+        }
+      });
+
+      // "Proceed to Payment" button in the booking modal
+      document.getElementById("payment-btn").addEventListener("click", () => {
+        const appointmentType = document.querySelector(
+          'input[name="appointment-type"]:checked'
+        ).value;
+        const date = document.getElementById("appointment-date").value;
+        const time = document.getElementById("appointment-time").value;
+        const doctor = {
+          name: document.getElementById("modal-doctor-name").textContent,
+          specialization: document.getElementById("modal-specialization")
+            .textContent,
+          qualification: document.getElementById("modal-qualification")
+            .textContent,
+          clinic: document.getElementById("modal-clinic").textContent,
+          state: document.getElementById("modal-state").textContent,
+          fees: document.getElementById("modal-fees").textContent,
+          experience: document.getElementById("modal-experience").textContent,
+          photo: document.getElementById("doctor-photo").src,
+        };
+
+        if (!date || !time) {
+          alert("Please select a date and time slot.");
+          return;
+        }
+
+        document.getElementById("booking-modal").style.display = "none";
+        document.getElementById("payment-page").style.display = "flex";
+        document.getElementById("payment-form").dataset.appointment =
+          JSON.stringify({
+            userName,
+            userEmail,
+            appointmentType,
+            date,
+            time,
+            doctor,
+          });
+      });
+
+      // "Pay Now" button submission in the payment modal
+      document
+        .getElementById("payment-form")
+        .addEventListener("submit", (e) => {
+          e.preventDefault();
+          const appointment = JSON.parse(
+            document.getElementById("payment-form").dataset.appointment
+          );
+
+          // --- NEW FUNCTIONALITY IS HERE ---
+
+          // 1. Prepare a simple object to save for the "My Appointments" page
+          const appointmentToSave = {
+            doctorName: appointment.doctor.name,
+            specialization: appointment.doctor.specialization,
+            photo: appointment.doctor.photo,
+            date: appointment.date,
+            time: appointment.time,
+          };
+
+          // 2. Save the appointment to the user's unique list in localStorage
+          let allAppointments =
+            JSON.parse(localStorage.getItem(storageKey)) || [];
+          allAppointments.push(appointmentToSave);
+          localStorage.setItem(storageKey, JSON.stringify(allAppointments));
+
+          // 3. Send a confirmation email
+          const templateParams = {
+            to_name: appointment.userName,
+            to_email: appointment.userEmail,
+            doctor_name: appointment.doctor.name,
+            appointment_date: appointment.date,
+            appointment_time: appointment.time,
+          };
+
+          // Remember to replace these with your actual EmailJS keys
+          emailjs
+            .send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", templateParams)
+            .then(
+              (response) => {
+                console.log("SUCCESS!", response.status, response.text);
+              },
+              (error) => {
+                console.log("FAILED...", error);
+              }
+            );
+
+          // --- END OF NEW FUNCTIONALITY ---
+
+          // 4. Redirect to the confirmation page (your original logic)
+          const url = `confirmation.html?name=${encodeURIComponent(
+            appointment.userName
+          )}&type=${encodeURIComponent(
+            appointment.appointmentType
+          )}&date=${encodeURIComponent(
+            appointment.date
+          )}&time=${encodeURIComponent(
+            appointment.time
+          )}&doctorName=${encodeURIComponent(
+            appointment.doctor.name
+          )}&specialization=${encodeURIComponent(
+            appointment.doctor.specialization
+          )}&qualification=${encodeURIComponent(
+            appointment.doctor.qualification
+          )}&clinic=${encodeURIComponent(
+            appointment.doctor.clinic
+          )}&state=${encodeURIComponent(
+            appointment.doctor.state
+          )}&fees=${encodeURIComponent(
+            appointment.doctor.fees
+          )}&experience=${encodeURIComponent(
+            appointment.doctor.experience
+          )}&photo=${encodeURIComponent(appointment.doctor.photo)}`;
+          window.location.href = url;
+        });
+
+      // Cancel button on the payment page
+      document
+        .getElementById("payment-cancel-btn")
+        .addEventListener("click", () => {
+          document.getElementById("payment-page").style.display = "none";
+        });
+
+      // Cancel button on the booking modal
+      document
+        .getElementById("modal-cancel-btn")
+        .addEventListener("click", () => {
+          document.getElementById("booking-modal").style.display = "none";
+        });
+
+      // Toggle payment method details
+      document
+        .querySelectorAll('input[name="payment-method"]')
+        .forEach((input) => {
+          input.addEventListener("change", () => {
+            document.getElementById("card-details").style.display =
+              input.value === "Card" ? "block" : "none";
+            document.getElementById("upi-details").style.display =
+              input.value === "UPI" ? "block" : "none";
+            document.getElementById("netbanking-details").style.display =
+              input.value === "NetBanking" ? "block" : "none";
+          });
+        });
+
+      // Button hover effects
+      document.addEventListener("mouseover", (e) => {
+        if (
+          e.target.classList.contains("book-btn") ||
+          e.target.id === "nearby-btn" ||
+          e.target.id === "payment-btn" ||
+          e.target.type === "submit"
+        ) {
+          e.target.style.backgroundColor = "#0d47a1";
+        } else if (
+          e.target.id === "modal-cancel-btn" ||
+          e.target.id === "payment-cancel-btn"
+        ) {
+          e.target.style.backgroundColor = "#b71c1c";
+        }
+      });
+      document.addEventListener("mouseout", (e) => {
+        if (
+          e.target.classList.contains("book-btn") ||
+          e.target.id === "nearby-btn" ||
+          e.target.id === "payment-btn" ||
+          e.target.type === "submit"
+        ) {
+          e.target.style.backgroundColor = "#1976d2";
+        } else if (
+          e.target.id === "modal-cancel-btn" ||
+          e.target.id === "payment-cancel-btn"
+        ) {
+          e.target.style.backgroundColor = "#d32f2f";
+        }
+      });
+    </script>
+  </body>
+</html>

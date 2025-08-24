@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HealthCare Dashboard</title>
+  <!-- <link rel="stylesheet" href="test.css" /> -->
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f8ff;
+    }
+
+    /* --- NAVBAR --- */
+    .navbar {
+      background-color: #1976d2;
+      color: white;
+      padding: 12px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .navbar nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+
+    }
+
+    .navbar nav a:hover {
+      text-decoration: none;
+    }
+
+    .dashboard-container {
+      padding: 30px 40px;
+    }
+
+    .welcome {
+      font-size: 24px;
+      font-weight: bold;
+      color: #1976d2;
+      margin-bottom: 30px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      text-align: center;
+      transition: 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      background-color: #b398ff;
+  
+    }
+
+    .card img {
+      width: 70px;
+      height: 70px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: #d32f2f;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    /* Emergency Button */
+    .emergency-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: red;
+      color: white;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+
+    .emergency-btn:hover {
+      background: #c62828;
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo">🩺 HealthCare Portal</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">About Us</a>
+      <a href="#">Contact</a>
+      <a href="my_appointments.html">My appointment</a>
+      <a href="Profile.html">profile</a>
+
+    </nav>
+  </div>
+
+  <div class="dashboard-container">
+    <p class="welcome">Welcome, <span id="userName">User</span> 👋</p>
+    <div class="dashboard-grid">
+      <!-- Cards Start -->
+      <div class="card">
+        <a href="medication-tracker.html" style="text-decoration: none;">
+        <img src="https://cdn-icons-png.flaticon.com/512/3062/3062634.png" />
+        <h3>Medication Tracker</h3>
+        <p>Track your medication and get timely reminders.</p>
+      </a>
+
+      </div>
+
+      <div class="card">
+        <a href="symptom-checker.html" style="text-decoration: none;">
+        <img src="https://cdn-icons-png.flaticon.com/512/4320/4320330.png" />
+        <h3>Symptoms Checker</h3>
+        <p>Check your symptoms with smart suggestions.</p>
+        </a>
+        
+      </div>
+
+      <div class="card"><a href="diet-plans.html" style="text-decoration: none;">
+        <img src="https://cdn-icons-png.flaticon.com/512/135/135620.png" />
+        <h3>Diet Plans</h3>
+        <p>Get personalized food suggestions for your health.</p>
+      </a>
+        
+      </div>
+
+      <div class="card">
+        <a href="appointments.html" style="text-decoration: none;"> 
+        <img src="https://cdn-icons-png.flaticon.com/512/892/892458.png" />
+        <h3>Appointments</h3>
+        <p>Book online or offline doctor appointments.</p>
+        </a>
+        
+      </div>
+
+      <div class="card"><a href="exercise-guide.html" style="text-decoration: none;" >
+        <img src="https://cdn-icons-png.flaticon.com/512/979/979585.png" />
+        <h3>Exercise Guide</h3>
+        <p>Receive activity suggestions tailored to you.</p>
+      </a>
+        
+      </div>
+
+      <div class="card"><a href="water-reminders.html"  style="text-decoration: none;" >
+        <img src="https://cdn-icons-png.flaticon.com/512/2921/2921822.png" />
+        <h3>Water Reminders</h3>
+        <p>Stay hydrated with regular water alerts.</p>
+      </a>
+        
+      </div>
+
+      <div class="card"><a href="emergency-alert.html" style="text-decoration: none;">
+        <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" />
+        <h3>Emergency Alert</h3>
+        <p>Contact emergency services instantly.</p>
+      </a>
+        
+      </div>
+
+      <div class="card"><a href="doctor-facetime.html" style="text-decoration: none;">
+        <img src="https://cdn-icons-png.flaticon.com/512/2748/2748614.png" />
+        <h3>Doctor Facetime</h3>
+        <p>Connect via live video with a professional.</p>
+      </a>
+        
+      </div>
+
+      <div class="card"><a href="blood.html" style="text-decoration: none;">
+        <img src="blood-test.png" />
+        <h3>Blood Donation</h3>
+        <p>you can save life of others.</p>
+      </a>
+        
+      </div>
+      <!-- Cards End -->
+    </div>
+  </div>
+
+  <!-- Emergency Call Button -->
+   <!-- <button class="emergency-btn" onclick="callAmbulance()">🚑 Call Ambulance</button>  -->
+  <a href="emergency.html" class="emergency-btn" style="cursor: pointer;text-align: center;
+			text-decoration: none;">🚑 Call Ambulance</a>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('name');
+    if (name) document.getElementById("userName").textContent = name;
+
+    // function callAmbulance() {
+    //   alert("🚑 Ambulance is on the way!\n(This is a demo feature — real call can be integrated with an API.)");
+    // }
+  </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>

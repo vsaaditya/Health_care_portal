@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🩺 HealthCare Portal - Appointment Confirmation</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <style>
+    @keyframes checkmark {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .checkmark {
+      font-size: 60px;
+      color: #28a745;
+      animation: checkmark 0.5s ease-in-out;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body style="font-family: 'Segoe UI', sans-serif; background: #e3f2fd; color: #333; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0; padding: 0; box-sizing: border-box;">
+  <nav style="background-color: #1976d2; padding: 15px; display: flex; justify-content: space-between; align-items: center; width: 100%;">
+    <div style="display: flex; align-items: center;">
+      <i class="fas fa-user-circle" style="font-size: 40px; color: white; margin-right: 10px;"></i>
+      <span style="color: white; font-size: 24px;">🩺 HealthCare Portal</span>
+    </div>
+    <div>
+      <a id="home-link" href="dashboard.html" style="color: white; margin: 0 15px; text-decoration: none;">Home</a>
+      <a id="profile-link" href="profile.html" style="color: white; margin: 0 15px; text-decoration: none;">Profile</a>
+      <a href="#" style="color: white; margin: 0 15px; text-decoration: none;">About Us</a>
+      <a href="#" style="color: white; margin: 0 15px; text-decoration: none;">Contact</a>
+    </div>
+  </nav>
+
+  <div style="width: 100%; max-width: 600px; padding: 20px;">
+    <div style="background-color: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); text-align: center;">
+      <i class="fas fa-check-circle checkmark"></i>
+      <h2 style="margin-bottom: 20px; color: #d32f2f;">Appointment Confirmed!</h2>
+      <p style="font-size: 18px; margin-bottom: 20px;">Wishing you a speedy recovery!</p>
+      <div style="text-align: left;">
+        <h3 style="color: #1976d2; margin-bottom: 10px;">Appointment Details</h3>
+        <p><strong>User Name:</strong> <span id="confirm-user-name"></span></p>
+        <p><strong>Appointment Type:</strong> <span id="confirm-type"></span></p>
+        <p><strong>Date:</strong> <span id="confirm-date"></span></p>
+        <p><strong>Time:</strong> <span id="confirm-time"></span></p>
+        <h3 style="color: #1976d2; margin: 20px 0 10px;">Doctor Details</h3>
+        <div style="display: flex; gap: 20px;">
+          <img id="confirm-doctor-photo" src="" alt="Doctor Photo" style="width: 100px; height: 100px; border-radius: 8px; object-fit: cover;" />
+          <div>
+            <p><strong>Name:</strong> <span id="confirm-doctor-name"></span></p>
+            <p><strong>Specialization:</strong> <span id="confirm-specialization"></span></p>
+            <p><strong>Qualification:</strong> <span id="confirm-qualification"></span></p>
+            <p><strong>Clinic:</strong> <span id="confirm-clinic"></span></p>
+            <p><strong>State:</strong> <span id="confirm-state"></span></p>
+            <p><strong>Fees:</strong> <span id="confirm-fees"></span></p>
+            <p><strong>Experience:</strong> <span id="confirm-experience"></span></p>
+          </div>
+        </div>
+      </div>
+      <a href="dashboard.html" id="back-btn" style="display: inline-block; margin-top: 20px; padding: 12px 24px; background-color: #1976d2; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; text-decoration: none; transition: background 0.3s;">Back to Dashboard</a>
+    </div>
+  </div>
+
+  <script>
+    // Extract appointment details from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const userName = urlParams.get('name') || 'User';
+    const appointmentType = urlParams.get('type');
+    const date = urlParams.get('date');
+    const time = urlParams.get('time');
+    const doctorName = urlParams.get('doctorName');
+    const specialization = urlParams.get('specialization');
+    const qualification = urlParams.get('qualification');
+    const clinic = urlParams.get('clinic');
+    const state = urlParams.get('state');
+    const fees = urlParams.get('fees');
+    const experience = urlParams.get('experience');
+    const photo = urlParams.get('photo');
+
+    // Populate confirmation details
+    document.getElementById('confirm-user-name').textContent = userName;
+    document.getElementById('confirm-type').textContent = appointmentType;
+    document.getElementById('confirm-date').textContent = date;
+    document.getElementById('confirm-time').textContent = time;
+    document.getElementById('confirm-doctor-name').textContent = doctorName;
+    document.getElementById('confirm-specialization').textContent = specialization;
+    document.getElementById('confirm-qualification').textContent = qualification;
+    document.getElementById('confirm-clinic').textContent = clinic;
+    document.getElementById('confirm-state').textContent = state;
+    document.getElementById('confirm-fees').textContent = fees;
+    document.getElementById('confirm-experience').textContent = experience;
+    document.getElementById('confirm-doctor-photo').src = photo;
+
+    // Update navbar and back button links
+    document.getElementById('home-link').href = `dashboard.html?name=${encodeURIComponent(userName)}`;
+    document.getElementById('profile-link').href = `profile.html?name=${encodeURIComponent(userName)}`;
+    document.getElementById('back-btn').href = `dashboard.html?name=${encodeURIComponent(userName)}`;
+
+    // Add hover effect for back button
+    const backBtn = document.getElementById('back-btn');
+    backBtn.addEventListener('mouseover', () => {
+      backBtn.style.backgroundColor = '#0d47a1';
+    });
+    backBtn.addEventListener('mouseout', () => {
+      backBtn.style.backgroundColor = '#1976d2';
+    });
+  </script>
+</body>
+</html>

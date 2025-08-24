@@ -1,0 +1,66 @@
+[
+  {
+    "name": "adarsh raj",
+    "email": "darkman6291@gmail.com",
+    "passwordHash": "$2a$10$XaTyixwIBwDdezLmhXZYP.savaPFw2o/ElUkjSaYeoTPUupOkPJdG",
+    "verified": true,
+    "createdAt": "2025-08-23T08:15:39.063Z",
+    "verifiedAt": "2025-08-23T08:16:44.470Z"
+  },
+  {
+    "name": "adarsh raj",
+    "email": "darkman1@gmail.com",
+    "passwordHash": "$2a$10$AqqAIYLjuWv50G7fUu7LmuWacpHhn7aJMdgLSZ2PqYHWYWabq/ddy",
+    "verified": true,
+    "createdAt": "2025-08-23T09:26:56.616Z",
+    "verifiedAt": "2025-08-23T09:27:49.677Z"
+  },
+  {
+    "name": "adarsh raj",
+    "email": "darkman6@gmail.com",
+    "passwordHash": "$2a$10$wLBfViAtYGv.yOKqGpar1e9jWFDZY6dDqwBAqWEyexV21XBz8vrTe",
+    "verified": true,
+    "createdAt": "2025-08-23T09:30:25.474Z",
+    "verifiedAt": "2025-08-23T09:30:39.015Z"
+  },
+  {
+    "name": "adarsh raj",
+    "email": "darkman23@gmail.com",
+    "passwordHash": "$2a$10$5TFhBowXs5M3fSKx.cLHieLyG8h.x7tlSv9oOOnRUCktMisrgXs/e",
+    "verified": true,
+    "createdAt": "2025-08-23T09:58:36.340Z",
+    "verifiedAt": "2025-08-23T09:58:49.856Z"
+  },
+  {
+    "name": "adarsh raj",
+    "email": "darkman2@gmail.com",
+    "passwordHash": "$2a$10$m4UgdF9R9HzNEX4ynRhh5uOAfBuv81.395BoanG7GcLUQHC1EYppW",
+    "verified": true,
+    "createdAt": "2025-08-23T10:11:41.744Z",
+    "verifiedAt": "2025-08-23T10:11:58.101Z"
+  },
+  {
+    "name": "adi",
+    "email": "aaa@gmail.com",
+    "passwordHash": "$2a$10$Vd4i7dnkx7Fv74c1DnJ.ze2v3dNe9M/6TvLgp1A8rM2aHaTTamKJG",
+    "verified": true,
+    "createdAt": "2025-08-23T12:21:13.813Z",
+    "verifiedAt": "2025-08-23T12:21:28.348Z"
+  },
+  {
+    "name": "sgusdci",
+    "email": "suga@gmail.com",
+    "passwordHash": "$2a$10$Tx13jBRJcKsyAatU9pMuT.BDCS42YPbOhP6Zk2j3KpjANqf2chska",
+    "verified": true,
+    "createdAt": "2025-08-23T13:45:15.218Z",
+    "verifiedAt": "2025-08-23T13:45:35.817Z"
+  },
+  {
+    "name": "aditya",
+    "email": "darkman91@gmail.com",
+    "passwordHash": "$2a$10$P7k0Ne4WcwqcN9uyMSNcHudJ8hjTjAYporBX7XfuPkTMVzf7hRBjW",
+    "verified": true,
+    "createdAt": "2025-08-24T08:42:58.609Z",
+    "verifiedAt": "2025-08-24T08:43:16.112Z"
+  }
+]
